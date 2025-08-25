@@ -11,12 +11,10 @@ import lombok.experimental.FieldDefaults;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
 import javax.persistence.OneToOne;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import static javax.persistence.CascadeType.MERGE;
 import static javax.persistence.CascadeType.PERSIST;
@@ -43,12 +41,9 @@ public class GuideEntity {
 
     String phoneNumber;
 
-    @ManyToMany
-    @JoinTable(name = "guide_tours",
-            joinColumns = @JoinColumn(name = "guide_id"),
-            inverseJoinColumns = @JoinColumn(name = "tour_id"))
-    private List<TourEntity> tourEntities = new ArrayList<>();
+    @ManyToMany(mappedBy = "guides")
+    private Set<TourEntity> tourEntities = new HashSet<>();
 
     @OneToOne(mappedBy = "guide", cascade = {MERGE, PERSIST}, orphanRemoval = true)
-    private PassportEntity passportEntity;
+    private PassportEntity passport;
 }

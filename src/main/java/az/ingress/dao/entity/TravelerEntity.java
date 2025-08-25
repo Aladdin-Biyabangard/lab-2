@@ -11,8 +11,6 @@ import lombok.experimental.FieldDefaults;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
 import java.util.ArrayList;
 import java.util.List;
@@ -38,10 +36,7 @@ public class TravelerEntity {
     String lastName;
     String email;
 
-    @ManyToMany
-    @JoinTable(name = "traveler_tour",
-            joinColumns = @JoinColumn(name = "traveler_id"),
-            inverseJoinColumns = @JoinColumn(name = "tour_id"))
+    @ManyToMany(mappedBy = "travelers")
     private List<TourEntity> tours = new ArrayList<>();
 
 }

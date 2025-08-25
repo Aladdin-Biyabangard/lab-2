@@ -16,9 +16,11 @@ import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
 import javax.persistence.OneToMany;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static javax.persistence.CascadeType.MERGE;
 import static javax.persistence.CascadeType.PERSIST;
@@ -46,9 +48,9 @@ public class TourEntity {
 
     BigDecimal price;
 
-    LocalDateTime startDate;
+    Date startDate;
 
-    LocalDateTime endDate;
+    Date endDate;
 
     @OneToMany(mappedBy = "tour", cascade = {MERGE, PERSIST}, fetch = LAZY)
     private List<DestinationEntity> destinations = new ArrayList<>();
@@ -60,6 +62,14 @@ public class TourEntity {
             joinColumns = @JoinColumn(name = "tour_id"),
             inverseJoinColumns = @JoinColumn(name = "traveler_id")
     )
-    private List<TravelerEntity> travelers = new ArrayList<>();
+    private Set<TravelerEntity> travelers = new HashSet<>();
+
+    @ManyToMany
+    @JoinTable(
+            name = "tour_guides",
+            joinColumns = @JoinColumn(name = "tour_id"),
+            inverseJoinColumns = @JoinColumn(name = "guide_id")
+    )
+    private Set<GuideEntity> guides = new HashSet<>();
 }
 

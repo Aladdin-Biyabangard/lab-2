@@ -1,22 +1,24 @@
-package az.ingress.model;
+package az.ingress.model.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
-import java.time.LocalDateTime;
+import java.math.BigDecimal;
+import java.util.Date;
 
 import static lombok.AccessLevel.PRIVATE;
 
 @Data
 @AllArgsConstructor
 @FieldDefaults(level = PRIVATE)
-public class DestinationRequest {
+public class TourResponse {
 
-    String location;
-
+    Long id;
+    String name;
     String description;
-
-    LocalDateTime visitDate;
+    BigDecimal price;
+    Date startDate;
+    Date endDate;
 
 }

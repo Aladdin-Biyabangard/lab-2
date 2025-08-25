@@ -1,11 +1,11 @@
-package az.ingress.model;
+package az.ingress.model.dto.request;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.util.Date;
 
 import static lombok.AccessLevel.PRIVATE;
 
@@ -13,13 +13,14 @@ import static lombok.AccessLevel.PRIVATE;
 @FieldDefaults(level = PRIVATE)
 @AllArgsConstructor
 public class TourRequest {
+
     String name;
 
     String description;
 
     BigDecimal price;
 
-    LocalDateTime startDate;
+    Date startDate;
 
-    LocalDateTime endDate;
+    Date endDate;
 }

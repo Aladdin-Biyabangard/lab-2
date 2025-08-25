@@ -13,7 +13,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.OneToOne;
-import java.time.LocalDateTime;
+import java.util.Date;
 
 import static javax.persistence.GenerationType.IDENTITY;
 import static lombok.AccessLevel.PRIVATE;
@@ -31,13 +31,12 @@ public class PassportEntity {
     @Id
     @GeneratedValue(strategy = IDENTITY)
     Long id;
-
     String passwordNumber;
-    LocalDateTime issueDate;
-    LocalDateTime expiryDate;
+    Date issueDate;
+    Date expiryDate;
     String country;
 
     @OneToOne
-    @JoinColumn(name = "guide_id", nullable = false, unique = true)
+    @JoinColumn(name = "guide_id", unique = true)
     private GuideEntity guide;
 }

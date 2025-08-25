@@ -13,7 +13,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
-import java.time.LocalDateTime;
+import java.util.Date;
 
 import static javax.persistence.FetchType.LAZY;
 import static javax.persistence.GenerationType.IDENTITY;
@@ -37,7 +37,7 @@ public class DestinationEntity {
 
     String description;
 
-    LocalDateTime visitDate;
+    Date visitDate;
 
     @ManyToOne(fetch = LAZY)
     @JoinColumn(name = "tour_id")
